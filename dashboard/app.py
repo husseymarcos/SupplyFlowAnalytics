@@ -1,7 +1,6 @@
 from pathlib import Path
 
 import pandas as pd
-import plotly.express as px
 import streamlit as st
 
 
@@ -29,11 +28,11 @@ left, right = st.columns(2)
 
 with left:
     st.subheader("Orders by status")
-    st.plotly_chart(px.bar(orders, x="dimension_value", y="value", labels={"dimension_value": "Status", "value": "Orders"}), width="stretch")
+    st.bar_chart(orders, x="dimension_value", y="value")
 
     st.subheader("Low stock products")
     st.dataframe(stock.rename(columns={"dimension_value": "product", "value": "available_quantity"})[["product", "available_quantity"]], hide_index=True)
 
 with right:
     st.subheader("Supplier delay days")
-    st.plotly_chart(px.bar(suppliers.sort_values("value", ascending=False), x="value", y="dimension_value", orientation="h", labels={"dimension_value": "Supplier", "value": "Delay days"}), width="stretch")
+    st.bar_chart(suppliers.sort_values("value", ascending=False), x="dimension_value", y="value", horizontal=True)
