@@ -1,0 +1,13 @@
+metric,dimension,dimension_value,value
+late_delivery_rate,all,all,57.14
+average_lead_time_days,all,all,6.29
+orders_by_status,status,DELIVERED,7
+orders_by_status,status,IN_TRANSIT,2
+orders_by_status,status,CANCELLED,1
+low_stock_products,product,Hydraulic valves,22
+low_stock_products,product,Control panels,15
+low_stock_products,product,Packaging kits,12
+supplier_delay_days,supplier,Northwind Parts,3
+supplier_delay_days,supplier,Atlas Manufacturing,2
+supplier_delay_days,supplier,Pacific Logistics,1
+supplier_delay_days,supplier,Andes Components,0

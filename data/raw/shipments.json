@@ -1,0 +1,9 @@
+{"shipment_id":"SHP-9001","order_id":"ORD-1001","carrier":"DHL","ship_date":"2026-01-04","delivered_date":"2026-01-08","status":"delivered"}
+{"shipment_id":"SHP-9002","order_id":"ORD-1002","carrier":"FedEx","ship_date":"2026-01-05","delivered_date":"2026-01-12","status":"delivered"}
+{"shipment_id":"SHP-9003","order_id":"ORD-1003","carrier":"UPS","ship_date":"2026-01-07","delivered_date":null,"status":"in_transit"}
+{"shipment_id":"SHP-9004","order_id":"ORD-1004","carrier":"DHL","ship_date":"2026-01-07","delivered_date":"2026-01-14","status":"delivered"}
+{"shipment_id":"SHP-9005","order_id":"ORD-1005","carrier":"FedEx","ship_date":"2026-01-09","delivered_date":"2026-01-15","status":"delivered"}
+{"shipment_id":"SHP-9006","order_id":"ORD-1007","carrier":"DHL","ship_date":"2026-01-12","delivered_date":"2026-01-20","status":"delivered"}
+{"shipment_id":"SHP-9007","order_id":"ORD-1008","carrier":"UPS","ship_date":"2026-01-14","delivered_date":"2026-01-22","status":"delivered"}
+{"shipment_id":"SHP-9008","order_id":"ORD-1009","carrier":"DHL","ship_date":"2026-01-16","delivered_date":null,"status":"in_transit"}
+{"shipment_id":"SHP-9009","order_id":"ORD-1010","carrier":"FedEx","ship_date":"2026-01-17","delivered_date":"2026-01-21","status":"delivered"}

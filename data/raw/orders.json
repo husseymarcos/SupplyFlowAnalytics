@@ -1,0 +1,10 @@
+{"order_id":"ORD-1001","customer_region":"North","product_id":"PRD-001","supplier_id":"SUP-01","order_date":"2026-01-03","expected_delivery_date":"2026-01-08","quantity":120,"status":"delivered"}
+{"order_id":"ORD-1002","customer_region":"South","product_id":"PRD-002","supplier_id":"SUP-02","order_date":"2026-01-04","expected_delivery_date":"2026-01-10","quantity":80,"status":"delivered"}
+{"order_id":"ORD-1003","customer_region":"East","product_id":"PRD-003","supplier_id":"SUP-01","order_date":"2026-01-05","expected_delivery_date":"2026-01-12","quantity":45,"status":"in_transit"}
+{"order_id":"ORD-1004","customer_region":"West","product_id":"PRD-004","supplier_id":"SUP-03","order_date":"2026-01-06","expected_delivery_date":"2026-01-13","quantity":200,"status":"delivered"}
+{"order_id":"ORD-1005","customer_region":"North","product_id":"PRD-002","supplier_id":"SUP-02","order_date":"2026-01-08","expected_delivery_date":"2026-01-15","quantity":150,"status":"delivered"}
+{"order_id":"ORD-1006","customer_region":"South","product_id":"PRD-005","supplier_id":"SUP-04","order_date":"2026-01-09","expected_delivery_date":"2026-01-16","quantity":60,"status":"cancelled"}
+{"order_id":"ORD-1007","customer_region":"East","product_id":"PRD-001","supplier_id":"SUP-03","order_date":"2026-01-11","expected_delivery_date":"2026-01-18","quantity":95,"status":"delivered"}
+{"order_id":"ORD-1008","customer_region":"West","product_id":"PRD-006","supplier_id":"SUP-04","order_date":"2026-01-13","expected_delivery_date":"2026-01-20","quantity":40,"status":"delivered"}
+{"order_id":"ORD-1009","customer_region":"North","product_id":"PRD-003","supplier_id":"SUP-01","order_date":"2026-01-15","expected_delivery_date":"2026-01-21","quantity":75,"status":"in_transit"}
+{"order_id":"ORD-1010","customer_region":"South","product_id":"PRD-004","supplier_id":"SUP-02","order_date":"2026-01-16","expected_delivery_date":"2026-01-22","quantity":110,"status":"delivered"}
