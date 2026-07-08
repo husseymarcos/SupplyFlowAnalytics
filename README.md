@@ -1,31 +1,66 @@
 # SupplyFlow Analytics
 
-Mini proyecto de datos para demostrar ingesta JSON, procesamiento PySpark/Databricks, Delta Lake, SQL y dashboard operativo de Supply Chain.
+Supply chain analytics MVP with JSON ingestion, PySpark/Delta processing, SQL KPIs, and a Streamlit dashboard.
 
-## Problema de negocio
+## Overview
 
-Un equipo de operaciones necesita detectar entregas tarde, tiempos de entrega altos, productos con bajo stock y proveedores que generan más demoras. El MVP usa datos sintéticos versionados para que el proyecto sea reproducible sin APIs externas.
+SupplyFlow Analytics models a small operations analytics workflow for tracking delivery performance, inventory risk, and supplier delays. The project uses versioned synthetic data, so it can be reviewed and reproduced without external APIs or cloud credentials.
 
-## Arquitectura
+## Business Questions
 
-- **Raw JSON**: `data/raw/` contiene `orders`, `shipments`, `inventory` y `suppliers`.
-- **Bronze**: copia Delta de datos crudos para trazabilidad.
-- **Silver**: normalización de fechas, estados, cantidades e IDs.
-- **Gold**: `gold_supply_kpis` consolida métricas listas para SQL/dashboard.
-- **Dashboard**: Streamlit local leyendo `exports/gold_supply_kpis.csv`.
+- Which orders are delayed?
+- What is the average lead time from order to delivery?
+- Which order statuses dominate the current pipeline?
+- Which products are below their reorder point?
+- Which suppliers contribute the most delay days?
 
-## Estructura
+## Tech Stack
+
+- Python
+- PySpark
+- Databricks / Delta Lake
+- Databricks SQL
+- Streamlit
+- Pandas
+
+## Architecture
 
 ```text
-data/raw/                 JSON sintético versionado
+data/raw/*.json
+        |
+        v
+Bronze Delta tables
+        |
+        v
+Silver cleaned tables
+        |
+        v
+Gold KPI table
+        |
+        v
+CSV export + Streamlit dashboard
+```
+
+## Repository Structure
+
+```text
+data/raw/                    Synthetic source data
 notebooks/databricks_pipeline.py
-sql/kpi_queries.sql
-dashboard/app.py
-exports/gold_supply_kpis.csv
+sql/kpi_queries.sql          Databricks SQL KPI examples
+dashboard/app.py             Streamlit dashboard
+exports/gold_supply_kpis.csv Dashboard-ready KPI export
 requirements.txt
 ```
 
-## Correr el dashboard local
+## KPIs
+
+- Late delivery rate
+- Average lead time in days
+- Orders by status
+- Low-stock products
+- Supplier delay days
+
+## Run The Dashboard Locally
 
 ```bash
 python -m venv .venv
@@ -34,24 +69,33 @@ pip install -r requirements.txt
 streamlit run dashboard/app.py
 ```
 
-## Correr en Databricks Community Edition
+The local dashboard reads `exports/gold_supply_kpis.csv`, which is included for quick review.
 
-1. Crear un cluster con runtime que incluya Spark/Delta.
-2. Importar `notebooks/databricks_pipeline.py` como notebook.
-3. Subir los JSON de `data/raw/` a un path accesible, por ejemplo `/FileStore/supplyflow/raw`.
-4. Setear widgets del notebook:
-   - `raw_path`: `/FileStore/supplyflow/raw`
-   - `delta_path`: `/FileStore/supplyflow/delta`
-   - `exports_path`: `/FileStore/supplyflow/exports`
-5. Ejecutar el notebook. Se crean:
-   - `bronze_orders`
-   - `bronze_shipments`
-   - `silver_orders`
-   - `silver_shipments`
-   - `silver_inventory`
-   - `gold_supply_kpis`
+## Run The Pipeline In Databricks
 
-Para registrar una tabla SQL sobre el resultado gold:
+1. Create a Databricks cluster with Spark and Delta support.
+2. Import `notebooks/databricks_pipeline.py` as a notebook.
+3. Upload the files in `data/raw/` to a Databricks path such as `/FileStore/supplyflow/raw`.
+4. Set the notebook widgets:
+
+```text
+raw_path=/FileStore/supplyflow/raw
+delta_path=/FileStore/supplyflow/delta
+exports_path=/FileStore/supplyflow/exports
+```
+
+5. Run the notebook.
+
+The pipeline creates:
+
+- `bronze_orders`
+- `bronze_shipments`
+- `silver_orders`
+- `silver_shipments`
+- `silver_inventory`
+- `gold_supply_kpis`
+
+To register the gold table manually:
 
 ```sql
 CREATE TABLE gold_supply_kpis
@@ -59,20 +103,6 @@ USING DELTA
 LOCATION '/FileStore/supplyflow/delta/gold_supply_kpis';
 ```
 
-## KPIs incluidos
+## Scope
 
-- Porcentaje de entregas tarde.
-- Lead time promedio.
-- Ordenes por estado.
-- Productos con stock bajo.
-- Proveedores con más días de demora.
-
-## Screenshots sugeridos para el CV/GitHub
-
-- Dashboard Streamlit con métricas principales.
-- Notebook Databricks mostrando `gold_supply_kpis.show()`.
-- Tabla Delta o consulta SQL en Databricks.
-
-## Nota de alcance
-
-No incluye login, backend web, colas, microservicios ni infraestructura cloud real. El objetivo es mostrar un pipeline de datos claro y fácil de revisar.
+This is a focused analytics project, not a production platform. It intentionally skips authentication, orchestration, CI/CD, cloud infrastructure, and backend services so the data pipeline and KPI layer stay easy to inspect.
